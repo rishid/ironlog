@@ -12,7 +12,7 @@ RUN npm run build
 RUN npx esbuild src/lib/migrate.ts --bundle --platform=node --format=esm --outfile=seed.mjs
 
 # Stage 2: PocketBase with built frontend + self-contained seeding
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS production
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS production
 ARG PB_VERSION=0.36.8
 ARG TARGETARCH
 
