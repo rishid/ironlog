@@ -44,6 +44,16 @@
       groupSlug: "all-minor-patch",
     },
     {
+      // Renovate passes bumped override entries to `npm install` as if they
+      // were direct deps, which npm rejects with EOVERRIDE and leaves the
+      // lockfile stale (broke CI on the all-minor-patch PR). Overrides here
+      // are floor constraints (e.g. serialize-javascript >=7.0.3), so leave them alone.
+      description: "Don't update npm overrides entries",
+      matchManagers: ["npm"],
+      matchDepTypes: ["overrides"],
+      enabled: false,
+    },
+    {
       description: "Hold TypeScript below 7 until vue-tsc supports the native compiler",
       matchPackageNames: ["typescript"],
       allowedVersions: "<7",
